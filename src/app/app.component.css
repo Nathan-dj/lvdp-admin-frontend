@@ -1,0 +1,52 @@
+/* Assurez-vous que le corps de la page prend toute la hauteur */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* Styles pour la barre d'outils supérieure */
+.app-toolbar {
+  height: 64px; /* Hauteur standard pour mat-toolbar */
+  position: sticky; /* Pour qu'elle reste en haut lors du défilement */
+  top: 0;
+  z-index: 1000; /* Assurez-vous qu'elle est au-dessus du reste */
+}
+
+/* Conteneur principal de la sidenav */
+.app-sidenav-container {
+  height: calc(100% - 64px); /* Toute la hauteur moins la hauteur de la toolbar */
+  display: flex; /* Utilise flexbox pour le layout */
+}
+
+/* La sidenav (barre latérale) */
+.app-sidenav {
+  width: 220px; /* Largeur fixe de la sidebar */
+  min-width: 220px; /* Assure la largeur minimale */
+  max-width: 220px; /* Assure la largeur maximale */
+  background-color: #ffffff; /* Fond blanc pour la sidebar */
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1); /* Ombre légère */
+  padding-top: 16px; /* Espace en haut des éléments de navigation */
+  display: flex;
+  flex-direction: column; /* Pour que les éléments de la navbar s'empilent */
+}
+
+/* Contenu principal (à droite de la sidebar) */
+.app-sidenav-content {
+  flex-grow: 1; /* Prend l'espace restant */
+  padding: 16px; /* Espacement autour du contenu */
+  overflow: auto; /* Permet le défilement si le contenu dépasse */
+}
+
+/* Styles pour les conteneurs de page (réutilisés du styles.css global) */
+.container {
+  padding: 24px;
+  margin: 0 auto; /* Retire le margin-top/bottom qui est maintenant géré par app-sidenav-content padding */
+  max-width: 1200px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 64px - 32px - 48px); /* Ajustement pour que le contenu prenne de la place */
+  /* 64px toolbar, 32px padding-top/bottom de sidenav-content, 48px margin-top/bottom du container */
+}

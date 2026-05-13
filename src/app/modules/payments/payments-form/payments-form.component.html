@@ -1,0 +1,138 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Créer' }} un Paiement</h2>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+    <!-- Amount Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Montant</mat-label>
+      <input matInput type="number" formControlName="amount" min="0.01" step="0.01">
+      <mat-error *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched">
+        <span *ngIf="paymentForm.get('amount')?.errors?.['required']">Le montant est requis.</span>
+        <span *ngIf="paymentForm.get('amount')?.errors?.['min']">Le montant doit être supérieur à 0.</span>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Currency Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Devise</mat-label>
+      <mat-select formControlName="currency">
+        <mat-option [value]="null" disabled>Sélectionner une devise</mat-option>
+        <mat-option *ngFor="let curr of currencies" [value]="curr">{{ curr }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="paymentForm.get('currency')?.invalid && paymentForm.get('currency')?.touched">
+        La devise est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Method Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Méthode de Paiement</mat-label>
+      <mat-select formControlName="method">
+        <mat-option [value]="null" disabled>Sélectionner une méthode</mat-option>
+        <mat-option *ngFor="let m of paymentMethods" [value]="m">{{ m }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="paymentForm.get('method')?.invalid && paymentForm.get('method')?.touched">
+        La méthode de paiement est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Transaction ID Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>ID de Transaction</mat-label>
+      <input matInput type="text" formControlName="transaction_id">
+      <mat-error *ngIf="paymentForm.get('transaction_id')?.invalid && paymentForm.get('transaction_id')?.touched">
+        L'ID de transaction est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Status Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Statut</mat-label>
+      <mat-select formControlName="status">
+        <mat-option [value]="null" disabled>Sélectionner un statut</mat-option>
+        <mat-option *ngFor="let s of paymentStatuses" [value]="s">{{ s }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="paymentForm.get('status')?.invalid && paymentForm.get('status')?.touched">
+        Le statut est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Payment Date Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Date de Paiement</mat-label>
+      <input matInput [matDatepicker]="paymentDatePicker" formControlName="payment_date">
+      <mat-datepicker-toggle matSuffix [for]="paymentDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #paymentDatePicker></mat-datepicker>
+      <mat-error *ngIf="paymentForm.get('payment_date')?.invalid && paymentForm.get('payment_date')?.touched">
+        La date de paiement est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Reference Code Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Code de Référence (optionnel)</mat-label>
+      <input matInput type="text" formControlName="reference_code">
+    </mat-form-field>
+
+    <!-- User Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Utilisateur</mat-label>
+      <mat-select formControlName="users_id">
+        <mat-option [value]="null" disabled>Sélectionner un utilisateur</mat-option>
+        <mat-option *ngIf="loadingUsers" disabled>Chargement des utilisateurs...</mat-option>
+        <mat-option *ngFor="let user of users" [value]="user.id">{{ user.first_name }} (ID: {{ user.id }})</mat-option>
+      </mat-select>
+      <mat-error *ngIf="paymentForm.get('users_id')?.invalid && paymentForm.get('users_id')?.touched">
+        L'utilisateur est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Related Content ID Fields (Optional: Subscription, Journal, Book, Article) -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Abonnement (optionnel)</mat-label>
+      <mat-select formControlName="subscriptions_id">
+        <mat-option [value]="null">Aucun abonnement</mat-option>
+        <mat-option *ngIf="loadingSubscriptions" disabled>Chargement des abonnements...</mat-option>
+        <mat-option *ngFor="let sub of subscriptions" [value]="sub.id">{{ sub.type }} (ID: {{ sub.id }})</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Journal (optionnel)</mat-label>
+      <mat-select formControlName="journals_id">
+        <mat-option [value]="null">Aucun journal</mat-option>
+        <mat-option *ngIf="loadingJournals" disabled>Chargement des journaux...</mat-option>
+        <mat-option *ngFor="let journal of journals" [value]="journal.id">{{ journal.title }} (ID: {{ journal.id }})</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Livre (optionnel)</mat-label>
+      <mat-select formControlName="books_id">
+        <mat-option [value]="null">Aucun livre</mat-option>
+        <mat-option *ngIf="loadingBooks" disabled>Chargement des livres...</mat-option>
+        <mat-option *ngFor="let book of books" [value]="book.id">{{ book.title }} (ID: {{ book.id }})</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Article (optionnel)</mat-label>
+      <mat-select formControlName="articles_id">
+        <mat-option [value]="null">Aucun article</mat-option>
+        <mat-option *ngIf="loadingArticles" disabled>Chargement des articles...</mat-option>
+        <mat-option *ngFor="let article of articles" [value]="article.id">{{ article.title }} (ID: {{ article.id }})</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="paymentForm.invalid">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+      <button mat-button color="warn" type="button" (click)="onCancel()">
+        <mat-icon>cancel</mat-icon> Annuler
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,90 @@
+<div class="container">
+  <h2>Liste des Articles</h2>
+
+  <div class="header-actions">
+    <!-- Bouton Material pour créer -->
+    <button mat-raised-button color="primary" (click)="goToCreate()">
+      <mat-icon>add</mat-icon> Créer un Article
+    </button>
+
+    <!-- Champ de recherche Material -->
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-label>Rechercher</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Titre, Auteur, Statut" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">Chargement des articles...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Conteneur pour le tableau Material -->
+  <div class="mat-elevation-z8" *ngIf="!loading && !error">
+    <mat-table [dataSource]="dataSource" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Title Column -->
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Titre </th>
+        <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+      </ng-container>
+
+      <!-- Author Column -->
+      <ng-container matColumnDef="author">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Auteur </th>
+        <td mat-cell *matCellDef="let element"> {{element.author}} </td>
+      </ng-container>
+
+      <!-- Publication Date Column -->
+      <ng-container matColumnDef="publication_date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Date de Publication </th>
+        <td mat-cell *matCellDef="let element"> {{element.publication_date | date:'shortDate'}} </td>
+      </ng-container>
+
+      <!-- Publication Status Column -->
+      <ng-container matColumnDef="publication_status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Statut de Publication </th>
+        <td mat-cell *matCellDef="let element"> {{element.publication_status}} </td>
+      </ng-container>
+
+      <!-- Total Views Column -->
+      <ng-container matColumnDef="total_views">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Vues Totales </th>
+        <td mat-cell *matCellDef="let element"> {{element.total_views || 0}} </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" (click)="editArticle(element.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteArticle(element.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Message si aucune donnée filtrée n'est trouvée -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Aucun article trouvé correspondant au filtre "{{input.value}}"</td>
+      </tr>
+    </mat-table>
+
+    <!-- Paginator Material -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Sélectionner la page des articles"></mat-paginator>
+  </div>
+
+  <div *ngIf="!loading && !error && dataSource.data.length === 0 && !input.value" class="no-data-message">
+    Aucun article trouvé.
+  </div>
+</div>

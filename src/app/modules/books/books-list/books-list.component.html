@@ -1,0 +1,96 @@
+<div class="container">
+  <h2>Book List</h2>
+
+  <div class="header-actions">
+    <!-- Material button to create -->
+    <button mat-raised-button color="primary" (click)="goToCreate()">
+      <mat-icon>add</mat-icon> Create Book
+    </button>
+
+    <!-- Material search field -->
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-label>Search</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Title, Author, Status" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">Loading books...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Container for the Material table -->
+  <div class="mat-elevation-z8" *ngIf="!loading && !error">
+    <mat-table [dataSource]="dataSource" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Title Column -->
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Title </th>
+        <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+      </ng-container>
+
+      <!-- Author Column -->
+      <ng-container matColumnDef="author">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Author </th>
+        <td mat-cell *matCellDef="let element"> {{element.author}} </td>
+      </ng-container>
+
+      <!-- Synopsis Column -->
+      <ng-container matColumnDef="synopsis">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Synopsis </th>
+        <td mat-cell *matCellDef="let element"> {{element.synopsis | slice:0:50}}... </td>
+      </ng-container>
+
+      <!-- Price Column -->
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Price </th>
+        <td mat-cell *matCellDef="let element"> {{element.price | currency:'XAF':'symbol':'1.2-2'}} </td>
+      </ng-container>
+
+      <!-- Publication Status Column -->
+      <ng-container matColumnDef="publication_status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Publication Status </th>
+        <td mat-cell *matCellDef="let element"> {{element.publication_status}} </td>
+      </ng-container>
+
+      <!-- Total Purchases Column -->
+      <ng-container matColumnDef="total_purchases">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Total Purchases </th>
+        <td mat-cell *matCellDef="let element"> {{element.total_purchases || 0}} </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" (click)="editBook(element.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteBook(element.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Message if no filtered data is found -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No books found matching the filter "{{input.value}}"</td>
+      </tr>
+    </mat-table>
+
+    <!-- Material Paginator -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of books"></mat-paginator>
+  </div>
+
+  <div *ngIf="!loading && !error && dataSource.data.length === 0 && !input.value" class="no-data-message">
+    No books found.
+  </div>
+</div>

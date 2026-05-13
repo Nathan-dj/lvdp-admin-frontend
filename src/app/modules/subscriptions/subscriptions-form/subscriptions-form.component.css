@@ -1,0 +1,7 @@
+    /* Utilise les styles génériques définis dans styles.css */
+
+    /* Styles spécifiques pour les champs de formulaire Material */
+    .full-width-field {
+      width: 100%;
+      margin-bottom: 20px; /* Ajoute un espacement entre les champs */
+    }

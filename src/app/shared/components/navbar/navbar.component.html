@@ -1,0 +1,61 @@
+<!-- La marque du tableau de bord en haut de la sidebar -->
+<div class="sidebar-brand">
+  <a routerLink="/" class="logo">LVDP Admin</a>
+</div>
+
+<!-- Liste de navigation verticale avec mat-list -->
+<mat-nav-list>
+  <!-- Chaque lien est un mat-list-item avec un bouton Material -->
+  <a mat-list-item routerLink="/admin-users" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>admin_panel_settings</mat-icon>
+    <span matListItemTitle>Admin Users</span>
+  </a>
+  <a mat-list-item routerLink="/subscriptions" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>subscriptions</mat-icon>
+    <span matListItemTitle>Abonnements</span>
+  </a>
+  <a mat-list-item routerLink="/users" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>people</mat-icon>
+    <span matListItemTitle>Utilisateurs</span>
+  </a>
+  <a mat-list-item routerLink="/roles" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>assignment_ind</mat-icon>
+    <span matListItemTitle>Rôles</span>
+  </a>
+  <a mat-list-item routerLink="/articles" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>article</mat-icon>
+    <span matListItemTitle>Articles</span>
+  </a>
+  <a mat-list-item routerLink="/books" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>book</mat-icon>
+    <span matListItemTitle>Livres</span>
+  </a>
+  <a mat-list-item routerLink="/journals" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>library_books</mat-icon>
+    <span matListItemTitle>Journaux</span>
+  </a>
+  <a mat-list-item routerLink="/usercontentinteractions" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>touch_app</mat-icon>
+    <span matListItemTitle>Interactions Contenu</span>
+  </a>
+  <a mat-list-item routerLink="/payments" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>payment</mat-icon>
+    <span matListItemTitle>Paiements</span>
+  </a>
+  <a mat-list-item routerLink="/notifications" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>notifications</mat-icon>
+    <span matListItemTitle>Notifications</span>
+  </a>
+  <a mat-list-item routerLink="/notificationrecipients" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>person_add</mat-icon>
+    <span matListItemTitle>Destinataires Notifs</span>
+  </a>
+  <a mat-list-item routerLink="/adminlogs" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>history</mat-icon>
+    <span matListItemTitle>Logs Admin</span>
+  </a>
+  <a mat-list-item (click)="logout()" class="logout-link">
+    <mat-icon>logout</mat-icon>
+    <span>Déconnexion</span>
+  </a>
+</mat-nav-list>

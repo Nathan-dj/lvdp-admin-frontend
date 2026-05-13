@@ -1,0 +1,90 @@
+<div class="container">
+  <h2>Liste des Abonnements</h2>
+
+  <div class="header-actions">
+    <!-- Bouton Material pour créer -->
+    <button mat-raised-button color="primary" (click)="goToCreate()">
+      <mat-icon>add</mat-icon> Créer un Abonnement
+    </button>
+
+    <!-- Champ de recherche Material -->
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-label>Rechercher</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Daily, active" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">Chargement des abonnements...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Conteneur pour le tableau Material -->
+  <div class="mat-elevation-z8" *ngIf="!loading && !error">
+    <mat-table [dataSource]="dataSource" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Type Column -->
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Type </th>
+        <td mat-cell *matCellDef="let element"> {{element.type}} </td>
+      </ng-container>
+
+      <!-- Start Date Column -->
+      <ng-container matColumnDef="start_date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Date de début </th>
+        <td mat-cell *matCellDef="let element"> {{element.start_date | date:'shortDate'}} </td>
+      </ng-container>
+
+      <!-- End Date Column -->
+      <ng-container matColumnDef="end_date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Date de fin </th>
+        <td mat-cell *matCellDef="let element"> {{element.end_date | date:'shortDate'}} </td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Statut </th>
+        <td mat-cell *matCellDef="let element"> {{element.status}} </td>
+      </ng-container>
+
+      <!-- User Column -->
+      <ng-container matColumnDef="user">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Utilisateur </th>
+        <td mat-cell *matCellDef="let element"> {{element.users?.first_name || 'N/A'}} (ID: {{ element.users?.id }}) </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" (click)="editSubscription(element.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteSubscription(element.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Message si aucune donnée filtrée n'est trouvée -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Aucun abonnement trouvé correspondant au filtre "{{input.value}}"</td>
+      </tr>
+    </mat-table>
+
+    <!-- Paginator Material -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Sélectionner la page des abonnements"></mat-paginator>
+  </div>
+
+  <div *ngIf="!loading && !error && dataSource.data.length === 0 && !input.value" class="no-data-message">
+    Aucun abonnement trouvé.
+  </div>
+</div>

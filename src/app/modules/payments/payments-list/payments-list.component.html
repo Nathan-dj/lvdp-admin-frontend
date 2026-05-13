@@ -1,0 +1,124 @@
+<div class="container">
+  <h2>Liste des Paiements</h2>
+
+  <div class="header-actions">
+    <!-- Bouton Material pour créer -->
+    <button mat-raised-button color="primary" (click)="goToCreate()">
+      <mat-icon>add</mat-icon> Créer un Paiement
+    </button>
+
+    <!-- Champ de recherche Material -->
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-label>Rechercher</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Montant, Statut, ID Transaction" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">Chargement des paiements...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Conteneur pour le tableau Material -->
+  <div class="mat-elevation-z8" *ngIf="!loading && !error">
+    <mat-table [dataSource]="dataSource" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Amount Column -->
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Montant </th>
+        <td mat-cell *matCellDef="let element"> {{element.amount | currency:element.currency:'symbol':'1.2-2'}} </td>
+      </ng-container>
+
+      <!-- Currency Column -->
+      <ng-container matColumnDef="currency">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Devise </th>
+        <td mat-cell *matCellDef="let element"> {{element.currency}} </td>
+      </ng-container>
+
+      <!-- Method Column -->
+      <ng-container matColumnDef="method">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Méthode </th>
+        <td mat-cell *matCellDef="let element"> {{element.method}} </td>
+      </ng-container>
+
+      <!-- Transaction ID Column -->
+      <ng-container matColumnDef="transaction_id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID Transaction </th>
+        <td mat-cell *matCellDef="let element"> {{element.transaction_id}} </td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Statut </th>
+        <td mat-cell *matCellDef="let element"> {{element.status}} </td>
+      </ng-container>
+
+      <!-- Payment Date Column -->
+      <ng-container matColumnDef="payment_date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Date Paiement </th>
+        <td mat-cell *matCellDef="let element"> {{element.payment_date | date:'short'}} </td>
+      </ng-container>
+
+      <!-- User Column -->
+      <ng-container matColumnDef="user">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Utilisateur </th>
+        <td mat-cell *matCellDef="let element"> {{element.user?.first_name || 'N/A'}} (ID: {{ element.users_id }}) </td>
+      </ng-container>
+
+      <!-- Related Content Column (Combined for Subscription/Journal/Book/Article) -->
+      <ng-container matColumnDef="related_content">
+        <th mat-header-cell *matHeaderCellDef> Contenu Lié </th>
+        <td mat-cell *matCellDef="let element">
+          <ng-container *ngIf="element.subscriptions_id && element.subscription">
+            Abonnement: {{element.subscription.type}} (ID: {{element.subscriptions_id}})
+          </ng-container>
+          <ng-container *ngIf="element.journals_id && element.journal">
+            Journal: {{element.journal.title}} (ID: {{element.journals_id}})
+          </ng-container>
+          <ng-container *ngIf="element.books_id && element.book">
+            Livre: {{element.book.title}} (ID: {{element.books_id}})
+          </ng-container>
+          <ng-container *ngIf="element.articles_id && element.article">
+            Article: {{element.article.title}} (ID: {{element.articles_id}})
+          </ng-container>
+          <ng-container *ngIf="!element.subscriptions_id && !element.journals_id && !element.books_id && !element.articles_id">
+            N/A
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" (click)="editPayment(element.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deletePayment(element.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Message si aucune donnée filtrée n'est trouvée -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Aucun paiement trouvé correspondant au filtre "{{input.value}}"</td>
+      </tr>
+    </mat-table>
+
+    <!-- Paginator Material -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Sélectionner la page des paiements"></mat-paginator>
+  </div>
+
+  <div *ngIf="!loading && !error && dataSource.data.length === 0 && !input.value" class="no-data-message">
+    Aucun paiement trouvé.
+  </div>
+</div>

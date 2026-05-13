@@ -1,0 +1,51 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Créer' }} un Utilisateur</h2>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <!-- First Name Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Prénom</mat-label>
+      <input matInput type="text" formControlName="first_name">
+      <mat-error *ngIf="userForm.get('first_name')?.invalid && userForm.get('first_name')?.touched">
+        Le prénom est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Last Name Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Nom de Famille</mat-label>
+      <input matInput type="text" formControlName="last_name">
+      <mat-error *ngIf="userForm.get('last_name')?.invalid && userForm.get('last_name')?.touched">
+        Le nom de famille est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Email Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email">
+      <mat-error *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+        <span *ngIf="userForm.get('email')?.errors?.['required']">L'email est requis.</span>
+        <span *ngIf="userForm.get('email')?.errors?.['email']">Veuillez entrer une adresse email valide.</span>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Phone Number Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Numéro de Téléphone</mat-label>
+      <input matInput type="text" formControlName="phone_number">
+    </mat-form-field>
+
+    <div class="form-actions">
+      <!-- Boutons Material -->
+      <button mat-raised-button color="primary" type="submit" [disabled]="userForm.invalid">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+      <button mat-button color="warn" type="button" (click)="onCancel()">
+        <mat-icon>cancel</mat-icon> Annuler
+      </button>
+    </div>
+  </form>
+</div>

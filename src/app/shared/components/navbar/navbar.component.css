@@ -1,0 +1,48 @@
+.sidebar-brand {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Ligne de séparation */
+  margin-bottom: 8px;
+}
+
+.sidebar-brand .logo {
+  color: #3f51b5; /* Couleur primaire de Material */
+  text-decoration: none;
+  font-size: 1.5em;
+  font-weight: bold;
+  display: block; /* Pour que le padding/margin s'applique correctement */
+}
+
+/* Styles pour la liste de navigation Material */
+mat-nav-list {
+  padding: 0 8px; /* Espacement horizontal pour la liste */
+}
+
+mat-list-item {
+  border-radius: 4px; /* Coins arrondis pour chaque élément de liste */
+  margin-bottom: 4px; /* Espacement entre les éléments */
+  transition: background-color 0.2s ease-in-out;
+}
+
+mat-list-item:hover {
+  background-color: rgba(0, 0, 0, 0.04); /* Effet de survol */
+}
+
+mat-list-item.active-link {
+  background-color: rgba(63, 81, 181, 0.1); /* Couleur de fond pour le lien actif (bleu Material) */
+  color: #3f51b5; /* Couleur du texte pour le lien actif */
+}
+
+mat-list-item.active-link mat-icon {
+  color: #3f51b5; /* Couleur de l'icône pour le lien actif */
+}
+
+/* Ajustement des icônes et du texte dans les éléments de liste */
+mat-icon {
+  margin-right: 16px; /* Espacement entre l'icône et le texte */
+  color: rgba(0, 0, 0, 0.54); /* Couleur par défaut des icônes */
+}
+
+span[matListItemTitle] {
+  font-weight: 500;
+}

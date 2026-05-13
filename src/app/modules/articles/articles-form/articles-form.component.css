@@ -1,0 +1,54 @@
+/* Utilise les styles génériques définis dans styles.css */
+
+/* Styles spécifiques pour les champs de formulaire Material */
+.full-width-field {
+  width: 100%;
+  margin-bottom: 20px; /* Ajoute un espacement entre les champs */
+}
+
+/* Styles pour le conteneur d'upload de fichier */
+.file-upload-container {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Aligner les éléments à gauche */
+}
+
+.file-upload-label {
+  margin-bottom: 8px;
+  font-size: 0.8em; /* Plus petit pour un label */
+  color: rgba(0, 0, 0, 0.6); /* Couleur de label Material */
+}
+
+.file-name {
+  margin-left: 10px;
+  font-style: italic;
+  color: #555;
+  font-size: 0.9em;
+}
+
+.image-preview {
+  margin-top: 15px;
+  border: 1px solid #ddd;
+  padding: 5px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  display: inline-block; /* Pour que le cadre s'adapte à l'image */
+}
+
+.image-preview img {
+  display: block; /* Supprime l'espace sous l'image */
+}
+
+/* Styles pour le spinner de chargement */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: flex-end;
+  align-items: center; /* Aligner les boutons et le spinner */
+}
+
+.ml-2 {
+  margin-left: 8px; /* Espacement pour le spinner */
+}

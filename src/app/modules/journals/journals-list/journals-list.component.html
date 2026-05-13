@@ -1,0 +1,97 @@
+<div class="container">
+  <h2>Liste des Journaux</h2>
+
+  <div class="header-actions">
+    <button mat-raised-button color="primary" (click)="goToCreate()">
+      <mat-icon>add</mat-icon> Créer un Journal
+    </button>
+
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-label>Rechercher</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Titre, Résumé" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">Chargement des journaux...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div class="mat-elevation-z8" *ngIf="!loading && !error">
+    <mat-table [dataSource]="dataSource" matSort>
+
+      <!-- Colonne ID -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Colonne Titre -->
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Titre </th>
+        <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+      </ng-container>
+
+      <!-- Colonne Résumé -->
+      <ng-container matColumnDef="summary">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Résumé </th>
+        <td mat-cell *matCellDef="let element"> {{element.summary}} </td>
+      </ng-container>
+
+      <!-- Colonne Prix -->
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Prix </th>
+        <td mat-cell *matCellDef="let element"> {{element.price | currency:'XAF':'symbol':'1.2-2'}} </td>
+      </ng-container>
+
+      <!-- Colonne Date de Publication -->
+      <ng-container matColumnDef="publication_date">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Date de Publication </th>
+        <td mat-cell *matCellDef="let element"> {{element.publication_date | date:'shortDate'}} </td>
+      </ng-container>
+
+      <!-- Colonne Statut de Publication -->
+      <ng-container matColumnDef="publication_status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Statut </th>
+        <td mat-cell *matCellDef="let element"> {{element.publication_status | titlecase}} </td>
+      </ng-container>
+
+      <!-- Colonne Total Téléchargements -->
+      <ng-container matColumnDef="total_downloads">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Téléchargements </th>
+        <td mat-cell *matCellDef="let element"> {{element.total_downloads}} </td>
+      </ng-container>
+
+      <!-- Colonne Total Vues -->
+      <ng-container matColumnDef="total_views">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Vues </th>
+        <td mat-cell *matCellDef="let element"> {{element.total_views}} </td>
+      </ng-container>
+
+      <!-- Colonne Actions (Réintégrée) -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" (click)="editJournal(element.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteJournal(element.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Aucun journal trouvé correspondant au filtre "{{input.value}}"</td>
+      </tr>
+    </mat-table>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Sélectionner la page des journaux"></mat-paginator>
+  </div>
+
+  <div *ngIf="!loading && !error && dataSource.data.length === 0 && !input.value" class="no-data-message">
+    Aucun journal trouvé.
+  </div>
+</div>

@@ -1,0 +1,131 @@
+/* src/app/modules/auth/login/login.component.css */
+
+/* Conteneur principal pour centrer le formulaire */
+.login-container {
+  display: flex; /* Utilise Flexbox pour le centrage */
+  justify-content: center; /* Centre horizontalement */
+  align-items: center; /* Centre verticalement */
+  min-height: 100vh; /* Prend toute la hauteur de la vue */
+  background: linear-gradient(to bottom right, #4f46e5, #8b5cf6); /* Dégradé de fond */
+  padding: 20px; /* Ajoute un peu de padding pour les petits écrans */
+  box-sizing: border-box; /* Inclut le padding dans la largeur/hauteur */
+}
+
+/* Styles de la carte de connexion (la "box") */
+.login-card {
+  width: 100%;
+  max-width: 400px; /* Largeur maximale pour la carte */
+  padding: 30px;
+  border-radius: 15px; /* Coins arrondis */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Ombre plus prononcée */
+  transition: transform 0.3s ease-in-out; /* Transition douce pour l'effet hover */
+  background-color: #ffffff; /* Fond blanc pour la carte */
+}
+
+.login-card:hover {
+  transform: translateY(-5px); /* Petit effet de soulèvement au survol */
+}
+
+/* Styles de l'en-tête de la carte */
+.login-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.login-icon {
+  font-size: 64px; /* Grande icône */
+  color: #4338ca; /* Couleur indigo foncé */
+  margin-bottom: 15px;
+}
+
+.login-title {
+  font-size: 2.5em; /* Taille de titre plus grande */
+  font-weight: 800; /* Gras */
+  color: #312e81; /* Couleur du titre */
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.login-subtitle {
+  font-size: 1.1em;
+  color: #6b7280; /* Gris plus doux */
+  text-align: center;
+}
+
+/* Styles du formulaire */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Espace entre les champs */
+}
+
+/* Champs de formulaire pleine largeur */
+.full-width-field {
+  width: 100%;
+}
+
+/* Message d'erreur */
+.error-message {
+  background-color: #fee2e2; /* Rouge très clair */
+  border: 1px solid #ef4444; /* Bordure rouge */
+  color: #b91c1c; /* Texte rouge foncé */
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+/* Bouton de connexion */
+.login-button {
+  width: 100%;
+  padding: 15px 0; /* Plus de padding vertical */
+  font-size: 1.1em;
+  font-weight: bold;
+  border-radius: 8px; /* Coins arrondis pour le bouton */
+  background-color: #4f46e5; /* Couleur primaire */
+  color: white; /* Texte blanc */
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+.login-button:hover {
+  background-color: #4338ca; /* Couleur plus foncée au survol */
+  transform: translateY(-2px); /* Petit effet de soulèvement */
+}
+
+.login-button:active {
+  background-color: #3730a3; /* Encore plus foncé au clic */
+  transform: translateY(0); /* Retour à la position normale */
+}
+
+/* Spinner de chargement */
+.spinner-inline {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Media Queries pour la réactivité */
+@media (max-width: 600px) {
+  .login-card {
+    padding: 20px; /* Moins de padding sur les petits écrans */
+    border-radius: 10px;
+  }
+
+  .login-title {
+    font-size: 2em;
+  }
+
+  .login-subtitle {
+    font-size: 1em;
+  }
+
+  .login-icon {
+    font-size: 50px;
+  }
+
+  .login-button {
+    padding: 12px 0;
+    font-size: 1em;
+  }
+}

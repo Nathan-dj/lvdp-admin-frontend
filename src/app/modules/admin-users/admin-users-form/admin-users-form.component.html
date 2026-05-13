@@ -1,0 +1,67 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Créer' }} un Utilisateur Administrateur</h2>
+
+  <!-- Le chargement de l'utilisateur est rapide car localStorage -->
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <form [formGroup]="adminUserForm" (ngSubmit)="onSubmit()" class="admin-user-form">
+    <!-- Username Field -->
+    <mat-form-field appearance="fill">
+      <mat-label>Nom d'utilisateur</mat-label>
+      <input matInput formControlName="username" required>
+      <mat-error *ngIf="adminUserForm.controls['username'].hasError('required') && adminUserForm.controls['username'].touched">
+        Le nom d'utilisateur est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Email Field -->
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" required>
+      <mat-error *ngIf="adminUserForm.controls['email'].hasError('required') && adminUserForm.controls['email'].touched">
+        L'email est requis.
+      </mat-error>
+      <mat-error *ngIf="adminUserForm.controls['email'].hasError('email') && adminUserForm.controls['email'].touched">
+        Format d'email invalide.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Password Field -->
+    <mat-form-field appearance="fill">
+      <mat-label>Mot de passe</mat-label>
+      <input matInput formControlName="password" type="password" [required]="!isEditMode">
+      <mat-error *ngIf="adminUserForm.controls['password'].hasError('required') && adminUserForm.controls['password'].touched">
+        Le mot de passe est requis.
+      </mat-error>
+      <mat-hint *ngIf="isEditMode">Laissez vide pour ne pas changer le mot de passe.</mat-hint>
+    </mat-form-field>
+
+    <!-- Role Select Field -->
+    <mat-form-field appearance="fill">
+      <mat-label>Rôle</mat-label>
+      <mat-select formControlName="roles_id" required [disabled]="loadingRoles">
+        <mat-option [value]="null" disabled>-- Sélectionner un rôle --</mat-option>
+        <mat-option *ngIf="loadingRoles" disabled>
+          <mat-spinner [diameter]="20"></mat-spinner> Chargement des rôles...
+        </mat-option>
+        <mat-option *ngFor="let role of availableRoles" [value]="role.id">
+          {{ role.name | titlecase }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="adminUserForm.controls['roles_id'].hasError('required') && adminUserForm.controls['roles_id'].touched">
+        Le rôle est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="adminUserForm.invalid || submitting || loadingRoles">
+        <mat-icon *ngIf="!submitting">save</mat-icon>
+        <mat-spinner *ngIf="submitting" [diameter]="20"></mat-spinner>
+        {{ submitting ? 'Envoi...' : (isEditMode ? 'Mettre à jour' : 'Créer') }}
+      </button>
+      <button mat-raised-button type="button" (click)="onCancel()" [disabled]="submitting || loadingRoles">
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

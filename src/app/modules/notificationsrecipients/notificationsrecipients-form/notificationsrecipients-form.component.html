@@ -1,0 +1,65 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Créer' }} un Destinataire de Notification</h2>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <form [formGroup]="recipientForm" (ngSubmit)="onSubmit()">
+    <!-- Status Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Statut</mat-label>
+      <mat-select formControlName="status">
+        <mat-option [value]="null" disabled>Sélectionner un statut</mat-option>
+        <mat-option *ngFor="let status of recipientStatuses" [value]="status">{{ status }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="recipientForm.get('status')?.invalid && recipientForm.get('status')?.touched">
+        Le statut est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Sent At Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Date et Heure d'Envoi</mat-label>
+      <input matInput [matDatepicker]="sentAtPicker" formControlName="sent_at">
+      <mat-datepicker-toggle matSuffix [for]="sentAtPicker"></mat-datepicker-toggle>
+      <mat-datepicker #sentAtPicker></mat-datepicker>
+      <mat-error *ngIf="recipientForm.get('sent_at')?.invalid && recipientForm.get('sent_at')?.touched">
+        La date et l'heure d'envoi sont requises.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Notification Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Notification</mat-label>
+      <mat-select formControlName="notifications_id">
+        <mat-option [value]="null" disabled>Sélectionner une notification</mat-option>
+        <mat-option *ngIf="loadingNotifications" disabled>Chargement des notifications...</mat-option>
+        <mat-option *ngFor="let notification of notifications" [value]="notification.id">{{ notification.title }} (ID: {{ notification.id }})</mat-option>
+      </mat-select>
+      <mat-error *ngIf="recipientForm.get('notifications_id')?.invalid && recipientForm.get('notifications_id')?.touched">
+        La notification est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- User Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Utilisateur Destinataire</mat-label>
+      <mat-select formControlName="users_id">
+        <mat-option [value]="null" disabled>Sélectionner un utilisateur</mat-option>
+        <mat-option *ngIf="loadingUsers" disabled>Chargement des utilisateurs...</mat-option>
+        <mat-option *ngFor="let user of users" [value]="user.id">{{ user.first_name }} {{ user.last_name }} (ID: {{ user.id }})</mat-option>
+      </mat-select>
+      <mat-error *ngIf="recipientForm.get('users_id')?.invalid && recipientForm.get('users_id')?.touched">
+        L'utilisateur destinataire est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="recipientForm.invalid">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+      <button mat-button color="warn" type="button" (click)="onCancel()">
+        <mat-icon>cancel</mat-icon> Annuler
+      </button>
+    </div>
+  </form>
+</div>

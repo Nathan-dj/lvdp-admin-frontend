@@ -1,0 +1,92 @@
+<div class="container">
+  <h2>Liste des Journaux d'Administration</h2>
+
+  <div class="header-actions">
+    <!-- Bouton pour créer est retiré car les logs ne sont pas créés via le frontend -->
+    <!-- <button mat-raised-button color="primary" (click)="goToCreate()">
+      <mat-icon>add</mat-icon> Créer un Journal
+    </button> -->
+
+    <!-- Champ de recherche Material -->
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-label>Rechercher</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. Action, Type Entité, Admin" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="loading" class="loading-message">Chargement des journaux d'administration...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Conteneur pour le tableau Material -->
+  <div class="mat-elevation-z8" *ngIf="!loading && !error">
+    <mat-table [dataSource]="dataSource" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+      </ng-container>
+
+      <!-- Action Column -->
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Action </th>
+        <td mat-cell *matCellDef="let element"> {{element.action}} </td>
+      </ng-container>
+
+      <!-- Entity Type Column -->
+      <ng-container matColumnDef="entity_type">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Type Entité </th>
+        <td mat-cell *matCellDef="let element"> {{element.entity_type || 'N/A'}} </td>
+      </ng-container>
+
+      <!-- Entity ID Column -->
+      <ng-container matColumnDef="entity_id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID Entité </th>
+        <td mat-cell *matCellDef="let element"> {{element.entity_id || 'N/A'}} </td>
+      </ng-container>
+
+      <!-- Admin User Column -->
+      <ng-container matColumnDef="admin_user">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Admin </th>
+        <td mat-cell *matCellDef="let element"> {{element.admin_user?.username || 'N/A'}} (ID: {{ element.admin_users_id }}) </td>
+      </ng-container>
+
+      <!-- Created At Column -->
+      <ng-container matColumnDef="created_at">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Date Création </th>
+        <td mat-cell *matCellDef="let element"> {{element.created_at | date:'short'}} </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+          <!-- Bouton pour voir les détails (remplace l'édition) -->
+          <button mat-icon-button color="primary" (click)="viewAdminlogDetail(element.id)">
+            <mat-icon>info</mat-icon>
+          </button>
+          <!-- Bouton de suppression, potentiellement désactivé ou avec confirmation forte -->
+          <button mat-icon-button color="warn" (click)="deleteAdminlog(element.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <!-- Message si aucune donnée filtrée n'est trouvée -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Aucun journal trouvé correspondant au filtre "{{input.value}}"</td>
+      </tr>
+    </mat-table>
+
+    <!-- Paginator Material -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Sélectionner la page des journaux"></mat-paginator>
+  </div>
+
+  <div *ngIf="!loading && !error && dataSource.data.length === 0 && !input.value" class="no-data-message">
+    Aucun journal d'administration trouvé.
+  </div>
+</div>

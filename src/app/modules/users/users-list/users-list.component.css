@@ -1,0 +1,68 @@
+/* Utilise les styles génériques définis dans styles.css */
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-field {
+  width: 300px; /* Largeur du champ de recherche */
+}
+
+/* Styles pour le conteneur mat-elevation-z8 */
+.mat-elevation-z8 {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden; /* Important pour les coins arrondis avec le shadow */
+}
+
+/* Styles de base pour mat-table */
+mat-table {
+  width: 100%;
+}
+
+mat-header-cell, mat-cell {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0; /* Ligne de séparation */
+  font-size: 0.9em;
+}
+
+mat-header-cell {
+  background-color: #f0f0f0; /* Fond légèrement gris pour l'en-tête */
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+mat-row:hover {
+  background-color: #f5f5f5; /* Effet de survol sur les lignes */
+}
+
+/* Styles pour les boutons d'action dans le tableau */
+mat-icon-button {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
+
+mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Style pour le message "No data" */
+.mat-no-data-row {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+/* Ajustement du paginator */
+mat-paginator {
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}

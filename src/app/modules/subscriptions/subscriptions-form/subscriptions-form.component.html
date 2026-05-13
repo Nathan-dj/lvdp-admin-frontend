@@ -1,0 +1,75 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Créer' }} un Abonnement</h2>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <form [formGroup]="subscriptionForm" (ngSubmit)="onSubmit()">
+    <!-- Type Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Type d'Abonnement</mat-label>
+      <mat-select formControlName="type">
+        <mat-option [value]="null" disabled>Sélectionner un type</mat-option>
+        <mat-option *ngFor="let subType of subscriptionTypes" [value]="subType">{{ subType }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="subscriptionForm.get('type')?.invalid && subscriptionForm.get('type')?.touched">
+        Le type d'abonnement est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Start Date Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Date de Début</mat-label>
+      <input matInput [matDatepicker]="startDatePicker" formControlName="start_date">
+      <mat-datepicker-toggle matSuffix [for]="startDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #startDatePicker></mat-datepicker>
+      <mat-error *ngIf="subscriptionForm.get('start_date')?.invalid && subscriptionForm.get('start_date')?.touched">
+        La date de début est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- End Date Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Date de Fin</mat-label>
+      <input matInput [matDatepicker]="endDatePicker" formControlName="end_date">
+      <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #endDatePicker></mat-datepicker>
+      <mat-error *ngIf="subscriptionForm.get('end_date')?.invalid && subscriptionForm.get('end_date')?.touched">
+        La date de fin est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Status Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Statut</mat-label>
+      <mat-select formControlName="status">
+        <mat-option [value]="null" disabled>Sélectionner un statut</mat-option>
+        <mat-option *ngFor="let stat of subscriptionStatuses" [value]="stat">{{ stat }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="subscriptionForm.get('status')?.invalid && subscriptionForm.get('status')?.touched">
+        Le statut est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- User Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Utilisateur</mat-label>
+      <mat-select formControlName="users_id">
+        <mat-option [value]="null" disabled>Sélectionner un utilisateur</mat-option>
+        <mat-option *ngIf="loadingUsers" disabled>Chargement des utilisateurs...</mat-option>
+        <mat-option *ngFor="let user of users" [value]="user.id">{{ user.first_name }} (ID: {{ user.id }})</mat-option>
+      </mat-select>
+      <mat-error *ngIf="subscriptionForm.get('users_id')?.invalid && subscriptionForm.get('users_id')?.touched">
+        L'utilisateur est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="subscriptionForm.invalid">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+      <button mat-button color="warn" type="button" (click)="onCancel()">
+        <mat-icon>cancel</mat-icon> Annuler
+      </button>
+    </div>
+  </form>
+</div>

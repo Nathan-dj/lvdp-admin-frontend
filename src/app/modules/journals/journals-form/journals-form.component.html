@@ -1,0 +1,92 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Créer' }} un Journal</h2>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <form [formGroup]="journalForm" (ngSubmit)="onSubmit()">
+    <!-- Title Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Titre du Journal</mat-label>
+      <input matInput type="text" formControlName="title">
+      <mat-error *ngIf="journalForm.get('title')?.invalid && journalForm.get('title')?.touched">
+        Le titre est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- 'Author Field' a été retiré ici pour correspondre à votre backend -->
+
+    <!-- Summary Field (anciennement Description) -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Résumé (optionnel)</mat-label>
+      <textarea matInput formControlName="summary" rows="4"></textarea>
+    </mat-form-field>
+
+    <!-- Price Field (ajouté) -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Prix</mat-label>
+      <input matInput type="number" formControlName="price" min="0">
+      <mat-error *ngIf="journalForm.get('price')?.invalid && journalForm.get('price')?.touched">
+        Le prix est requis et doit être un nombre positif.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Publication Date Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Date de Publication</mat-label>
+      <input matInput [matDatepicker]="publicationDatePicker" formControlName="publication_date">
+      <mat-datepicker-toggle matSuffix [for]="publicationDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #publicationDatePicker></mat-datepicker>
+      <mat-error *ngIf="journalForm.get('publication_date')?.invalid && journalForm.get('publication_date')?.touched">
+        La date de publication est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Publication Status Field -->
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Statut de Publication</mat-label>
+      <mat-select formControlName="publication_status">
+        <mat-option *ngFor="let status of publicationStatuses" [value]="status">{{ status | titlecase }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="journalForm.get('publication_status')?.invalid && journalForm.get('publication_status')?.touched">
+        Le statut de publication est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Journal File Upload Field (PDF/ePub) -->
+    <div class="file-upload-container">
+      <mat-label class="file-upload-label">Fichier du Journal (PDF/ePub - optionnel)</mat-label>
+      <input type="file" (change)="onJournalFileSelected($event)" accept=".pdf,.epub" #journalFileInput hidden>
+      <button mat-raised-button color="accent" type="button" (click)="journalFileInput.click()">
+        <mat-icon>upload_file</mat-icon> Choisir le fichier du journal
+      </button>
+      <span *ngIf="selectedJournalFile" class="file-name">{{ selectedJournalFile.name }}</span>
+      <span *ngIf="!selectedJournalFile && journalFilePreview" class="file-name">Fichier existant: {{ journalFilePreview }}</span>
+    </div>
+
+    <!-- Cover Image Upload Field -->
+    <div class="file-upload-container">
+      <mat-label class="file-upload-label">Image de Couverture (optionnel)</mat-label>
+      <input type="file" (change)="onCoverImageSelected($event)" accept="image/*" #coverImageInput hidden>
+      <button mat-raised-button color="accent" type="button" (click)="coverImageInput.click()">
+        <mat-icon>cloud_upload</mat-icon> Choisir l'image de couverture
+      </button>
+      <span *ngIf="selectedCoverImage" class="file-name">{{ selectedCoverImage.name }}</span>
+      <span *ngIf="!selectedCoverImage && coverImagePreview" class="file-name">Image existante</span>
+
+      <!-- Aperçu de l'image de couverture -->
+      <div *ngIf="coverImagePreview" class="image-preview">
+        <img [src]="coverImagePreview" alt="Aperçu de la couverture" style="max-width: 200px; max-height: 200px; margin-top: 10px; border-radius: 8px;">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="journalForm.invalid || loading">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+      <button mat-button color="warn" type="button" (click)="onCancel()" [disabled]="loading">
+        <mat-icon>cancel</mat-icon> Annuler
+      </button>
+      <mat-spinner *ngIf="loading" [diameter]="24" class="ml-2"></mat-spinner>
+    </div>
+  </form>
+</div>

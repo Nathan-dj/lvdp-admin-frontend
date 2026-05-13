@@ -1,0 +1,80 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Créer' }} un Article</h2>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <form [formGroup]="articleForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Titre de l'Article</mat-label>
+      <input matInput type="text" formControlName="title">
+      <mat-error *ngIf="articleForm.get('title')?.invalid && articleForm.get('title')?.touched">
+        Le titre est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Auteur</mat-label>
+      <input matInput type="text" formControlName="author">
+      <mat-error *ngIf="articleForm.get('author')?.invalid && articleForm.get('author')?.touched">
+        L'auteur est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Contenu de l'Article</mat-label>
+      <textarea matInput formControlName="content" rows="6"></textarea>
+      <mat-error *ngIf="articleForm.get('content')?.invalid && articleForm.get('content')?.touched">
+        Le contenu est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Extrait (optionnel)</mat-label>
+      <textarea matInput formControlName="excerpt" rows="3"></textarea>
+    </mat-form-field>
+
+    <div class="file-upload-container">
+      <mat-label class="file-upload-label">Image de Couverture (optionnel)</mat-label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" #fileInput hidden>
+      <button mat-raised-button color="accent" type="button" (click)="fileInput.click()">
+        <mat-icon>cloud_upload</mat-icon> Choisir un fichier
+      </button>
+      <span *ngIf="selectedFile" class="file-name">{{ selectedFile.name }}</span>
+      <span *ngIf="!selectedFile && imagePreview" class="file-name">Fichier existant</span>
+
+      <div *ngIf="imagePreview" class="image-preview">
+        <img [src]="imagePreview" alt="Aperçu de l'image" style="max-width: 200px; max-height: 200px; margin-top: 10px; border-radius: 8px;">
+      </div>
+    </div>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Date de Publication</mat-label>
+      <input matInput [matDatepicker]="publicationDatePicker" formControlName="publication_date">
+      <mat-datepicker-toggle matSuffix [for]="publicationDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #publicationDatePicker></mat-datepicker>
+      <mat-error *ngIf="articleForm.get('publication_date')?.invalid && articleForm.get('publication_date')?.touched">
+        La date de publication est requise.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width-field">
+      <mat-label>Statut de Publication</mat-label>
+      <mat-select formControlName="publication_status">
+        <mat-option *ngFor="let status of publicationStatuses" [value]="status">{{ status | titlecase }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="articleForm.get('publication_status')?.invalid && articleForm.get('publication_status')?.touched">
+        Le statut de publication est requis.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="articleForm.invalid || loading">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Modifier' : 'Créer' }}
+      </button>
+      <button mat-button color="warn" type="button" (click)="onCancel()" [disabled]="loading">
+        <mat-icon>cancel</mat-icon> Annuler
+      </button>
+      <mat-spinner *ngIf="loading" [diameter]="24" class="ml-2"></mat-spinner>
+    </div>
+  </form>
+</div>
